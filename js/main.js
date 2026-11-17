@@ -944,17 +944,21 @@ if (menuBtn && nav) {
 // 18 Y 19. CARGAR PRODUCTOS DE SUPABASE E INICIALIZAR TIENDA
 // ==========================================
 
+const SUPABASE_URL_TIENDA = "https://yujugfgeunfvppzugres.supabase.co";
+const SUPABASE_KEY_TIENDA = "sb_publishable_wUHqIrPHloeCcBqVVtDWkQ_PC6pABvr";
+
 async function cargarProductosDinamicos() {
-    const clienteDB = typeof supabase !== "undefined" ? supabase : window.supabaseClient;
+    try {
+        const res = await fetch(`${SUPABASE_URL_TIENDA}/rest/v1/productos?select=*&order=id.desc`, {
+            headers: {
+                "apikey": SUPABASE_KEY_TIENDA,
+                "Authorization": `Bearer ${SUPABASE_KEY_TIENDA}`
+            }
+        });
 
-    if (clienteDB) {
-        try {
-            const { data, error } = await clienteDB
-                .from("productos")
-                .select("*")
-                .order("id", { ascending: false });
-
-            if (!error && Array.isArray(data) && data.length > 0) {
+        if (res.ok) {
+            const data = await res.json();
+            if (Array.isArray(data) && data.length > 0) {
                 const extras = data.map((item) => ({
                     id: `db-${item.id}`,
                     name: item.name,
@@ -965,9 +969,9 @@ async function cargarProductosDinamicos() {
                 }));
                 products.unshift(...extras);
             }
-        } catch (err) {
-            console.error("Error cargando productos extra:", err);
         }
+    } catch (err) {
+        console.error("Error cargando productos extra:", err);
     }
 
     const params = new URLSearchParams(location.search);
