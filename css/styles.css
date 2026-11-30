@@ -1291,3 +1291,38 @@ body.admin-body {
     margin-left: 0;
   }
 }
+
+/* ==========================================
+   Separación horizontal entre logo y buscador
+   ========================================== */
+
+header a[href*="index.html"],
+header .logo,
+header .site-logo {
+  margin-right: 28px !important;
+  flex-shrink: 0 !important;
+}
+
+header input[type="search"],
+header input[placeholder*="Buscar"],
+header .search-box,
+header .buscador {
+  margin-left: 16px !important;
+  min-width: 0 !important;
+}
+
+@media (max-width: 600px) {
+  header a[href*="index.html"],
+  header .logo,
+  header .site-logo {
+    margin-right: 18px !important;
+    font-size: 0.85rem !important;
+  }
+
+  header input[type="search"],
+  header input[placeholder*="Buscar"],
+  header .search-box,
+  header .buscador {
+    margin-left: 10px !important;
+  }
+}
