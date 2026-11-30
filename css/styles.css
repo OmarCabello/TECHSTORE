@@ -1111,3 +1111,77 @@ body.admin-body {
 .admin-btn-primary:hover {
     background: #0056cc;
 }
+
+/* ==========================================
+   Botón flotante de WhatsApp
+   ========================================== */
+
+:root {
+  --wa-bg: #25d366;
+  --wa-bg-hover: #1ebe5d;
+  --wa-color: #ffffff;
+  --wa-focus-ring: #2ab7f6;
+  --wa-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+  --wa-shadow-hover: 0 14px 28px rgba(0, 0, 0, 0.28);
+  --wa-size: 58px;
+  --wa-offset: 22px;
+  --wa-z: 9999;
+}
+
+/* Contenedor principal */
+.wa-float {
+  position: fixed;
+  right: var(--wa-offset);
+  bottom: var(--wa-offset);
+  z-index: var(--wa-z);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: var(--wa-size);
+  height: var(--wa-size);
+  border-radius: 50%;
+
+  background-color: var(--wa-bg);
+  color: var(--wa-color);
+  text-decoration: none;
+  box-shadow: var(--wa-shadow);
+
+  transition:
+    transform 0.2s ease,
+    background-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* Estados interactivos */
+.wa-float:hover {
+  background-color: var(--wa-bg-hover);
+  box-shadow: var(--wa-shadow-hover);
+  transform: translateY(-3px) scale(1.04);
+}
+
+.wa-float:focus-visible {
+  outline: 3px solid var(--wa-focus-ring);
+  outline-offset: 3px;
+}
+
+/* Ícono */
+.wa-float__icon {
+  width: 28px;
+  height: 28px;
+  display: block;
+}
+
+/* Responsive (móviles) */
+@media (max-width: 600px) {
+  :root {
+    --wa-size: 52px;
+    --wa-offset: 16px;
+  }
+
+  .wa-float__icon {
+    width: 25px;
+    height: 25px;
+  }
+}
